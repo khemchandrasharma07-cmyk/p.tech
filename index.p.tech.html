@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parinda Computer Coaching - Learn, Practice, Grow. Computer courses, AI training and coaching classes in Aligarh.">
+  <title>Parinda Computer Coaching | Learn • Practice • Grow</title>
+  <style>
+    :root { --navy:#071d52; --blue:#0b3c91; --gold:#ffc928; --ink:#14213d; --muted:#64748b; --paper:#f5f8ff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; -webkit-text-size-adjust:100%; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { background:var(--navy); color:#fff; padding:9px 5%; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px; }
+    header { position:sticky; top:0; z-index:20; background:#fff; box-shadow:0 3px 18px #0b1d4215; }
+    .nav { max-width:1200px; margin:auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; color:var(--navy); font-size:25px; letter-spacing:.3px; }
+    .bird { width:43px; height:43px; border-radius:50%; display:grid; place-items:center; background:var(--gold); color:var(--navy); font-size:24px; }
+    .brand small { display:block; font-size:10px; letter-spacing:2px; color:#53627e; margin-top:3px; }
+    .links { display:flex; gap:23px; align-items:center; font-weight:700; font-size:14px; }
+    .links a:hover { color:#0b62ce; }
+    .btn { display:inline-block; background:var(--gold); color:#101d3c; padding:12px 20px; border-radius:30px; font-weight:900; box-shadow:0 5px 12px #ffc92855; }
+    .menu-btn { display:none; border:0; background:var(--navy); color:white; border-radius:8px; padding:9px 12px; font-size:20px; }
+    .hero { max-width:1440px; margin:20px auto 0; padding:0 18px; }
+    .slider { position:relative; background:linear-gradient(135deg,#061b50,#0d56ad); border-radius:22px; overflow:hidden; min-height:300px; box-shadow:0 15px 35px #0a2c6330; }
+    .slide { display:none; min-height:300px; height:clamp(300px, 42vw, 570px); align-items:center; justify-content:center; padding:12px; }
+    .slide.active { display:flex; animation:fade .55s ease; }
+    .slide img { width:100%; height:100%; object-fit:contain; border-radius:12px; }
+    @keyframes fade { from {opacity:.45} to {opacity:1} }
+    .arrow { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:0; border-radius:50%; background:#ffffffdf; color:var(--navy); font-size:27px; cursor:pointer; z-index:2; }
+    .prev { left:14px; } .next { right:14px; }
+    .dots { position:absolute; bottom:13px; left:0; right:0; display:flex; justify-content:center; gap:9px; z-index:3; }
+    .dot { width:10px; height:10px; border:0; border-radius:50%; background:#ffffff99; cursor:pointer; padding:0; }
+    .dot.active { background:var(--gold); width:27px; border-radius:10px; }
+    section { padding:65px 22px; }
+    .wrap { max-width:1160px; margin:auto; }
+    .eyebrow { color:#c28a00; text-transform:uppercase; font-size:12px; letter-spacing:2px; font-weight:900; }
+    h2 { color:var(--navy); font-size:clamp(27px,4vw,39px); margin:10px 0 12px; }
+    .intro { color:var(--muted); line-height:1.7; max-width:700px; }
+    .center { text-align:center; }
+    .center .intro { margin:0 auto; }
+    .course-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+    .course { padding:22px 18px; border:1px solid #e1e9f7; border-radius:16px; background:#fff; box-shadow:0 8px 24px #0c2b5d0b; transition:.2s; }
+    .course:hover { transform:translateY(-5px); box-shadow:0 12px 28px #0c2b5d18; }
+    .course .symbol { width:43px; height:43px; border-radius:12px; display:grid; place-items:center; background:#eaf1ff; color:#0a4aab; font-size:22px; margin-bottom:14px; }
+    .course h3 { margin:0 0 8px; color:var(--navy); font-size:17px; }
+    .course p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .features { background:var(--paper); }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px; }
+    .feature { background:white; padding:24px; border-radius:16px; border:1px solid #e6edfa; }
+    .feature strong { display:block; color:var(--navy); margin:8px 0; }
+    .feature span { color:var(--muted); font-size:14px; line-height:1.6; }
+    .admission { background:linear-gradient(120deg,#071d52,#0b54a9); color:white; text-align:center; }
+    .admission h2 { color:white; }
+    .admission p { color:#dce9ff; line-height:1.7; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:28px; }
+    .contact-card { background:var(--paper); padding:25px; border-radius:16px; }
+    .contact-card p { line-height:1.8; color:#43516b; }
+    footer { background:#06163e; color:#dce7ff; padding:22px; text-align:center; font-size:13px; }
+    @media(max-width:850px) { .course-grid {grid-template-columns:repeat(2,1fr)} .links {gap:13px} }
+    @media(max-width:650px) {
+      .nav {padding:12px 16px} .brand {font-size:20px} .menu-btn {display:block}
+      .links {display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100vh - 76px); max-height:calc(100dvh - 76px); overflow-y:auto; background:white; padding:18px 22px; flex-direction:column; align-items:flex-start; box-shadow:0 10px 15px #0001}
+      .links.open {display:flex} .nav .btn {display:none}
+      .topbar {justify-content:center; text-align:center}
+      .hero {padding:0 9px; margin-top:10px} .slider {border-radius:13px}
+      .slide {height:clamp(220px,60vw,370px); min-height:220px; padding:5px}
+      .arrow {width:34px;height:34px;font-size:21px} .prev{left:7px}.next{right:7px}
+      section {padding:48px 17px} .course-grid {grid-template-columns:repeat(2,1fr);gap:11px}
+      .course {padding:16px 13px} .feature-grid,.contact-grid {grid-template-columns:1fr}
+    }
+    @media(max-width:390px) { .course-grid {grid-template-columns:1fr} }
+
+    .stats{background:linear-gradient(120deg,#071d52,#0b54a9);color:#fff}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .stat{padding:25px 15px;border:1px solid #ffffff35;border-radius:16px;background:#ffffff12;text-align:center}
+    .stat b{display:block;color:var(--gold);font-size:clamp(30px,5vw,48px);margin-bottom:7px}
+    .stat span{color:#e5efff;font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .gallery figure{margin:0;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 8px 24px #0c2b5d12}
+    .gallery img{display:block;width:100%;height:270px;object-fit:cover}
+    .gallery figcaption{padding:12px 14px;color:var(--navy);font-weight:800}
+    .achievement-gallery{grid-template-columns:repeat(2,1fr)}
+    .achievement-gallery img{height:350px;object-fit:contain;background:#f4f7fc}
+    .form-card{max-width:760px;margin:28px auto 0;padding:26px;border-radius:18px;background:#fff;box-shadow:0 8px 30px #0c2b5d12}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .form-card label{display:block;color:var(--navy);font-weight:700;font-size:14px}
+    .form-card input,.form-card select{width:100%;margin-top:7px;padding:12px;border:1px solid #ccd7e8;border-radius:9px;font:inherit}
+    .form-card button{border:0;cursor:pointer;font:inherit}
+    .form-note{color:var(--muted);font-size:13px;line-height:1.6}
+    .social-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .social-links a{display:inline-block;padding:10px 17px;border-radius:24px;background:#ffffff18;color:#fff;border:1px solid #ffffff50;font-weight:700}
+    @media(max-width:700px){.gallery,.achievement-gallery{grid-template-columns:1fr}.gallery img,.achievement-gallery img{height:auto;max-height:420px}.stats-grid,.form-grid{grid-template-columns:1fr}}
+    @media(max-width:650px) {
+      .links a {width:100%; padding:10px 0}
+      .course-grid,.feature-grid,.contact-grid,.stats-grid,.form-grid,.gallery {min-width:0}
+      .course,.feature,.stat,.contact-card,.gallery figure {min-width:0}
+      .course h3,.feature strong {overflow-wrap:anywhere}
+      .form-card {padding:20px 16px}
+      .form-card button {width:100%; white-space:normal; line-height:1.4}
+      .admission .btn,.contact-card .btn {display:inline-block; max-width:100%; white-space:normal}
+      .contact-card .btn {text-align:center}
+    }
+    @media(max-width:360px) {
+      .brand {font-size:17px}
+      .bird {width:38px;height:38px;font-size:21px}
+      section {padding:40px 14px}
+      .hero {padding:0 7px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>📍 Aligarh, Uttar Pradesh</span>
+    <span>☎ <a href="tel:9027668550">9027668550</a> &nbsp; | &nbsp; Learn • Practice • Grow</span>
+  </div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home"><span class="bird">➤</span><span>PARINDA<small>COMPUTER COACHING</small></span></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <div class="links" id="nav-links">
+        <a href="#home">Home</a><a href="#courses">Courses</a><a href="#achievements">Our Achievements</a><a href="#computer-lab">Computer Lab</a><a href="#registration">Registration</a><a href="#scholarship">Scholarship Test</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn" href="tel:9027668550">Call Now</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <div class="slider" aria-label="Parinda coaching image slider">
+        <div class="slide active"><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 6.30.28 AM (2).jpeg" alt="Parinda Computer Institute and admissions poster"></div>
+        <div class="slide"><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 6.30.28 AM (3).jpeg" alt="Parinda Computer Study courses and programs banner"></div>
+        <div class="slide"><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 6.30.28 AM (1).jpeg" alt="Parinda Computer Institute courses and achievers banner"></div>
+        <div class="slide"><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 6.30.28 AM.jpeg" alt="Parinda Study admission and AI training banner"></div>
+        <div class="slide"><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 6.30.28 AM (4).jpeg" alt="Parinda Study computer education courses banner"></div>
+        <button class="arrow prev" aria-label="Previous slide" onclick="changeSlide(-1)">‹</button>
+        <button class="arrow next" aria-label="Next slide" onclick="changeSlide(1)">›</button>
+        <div class="dots" aria-label="Choose slide">
+          <button class="dot active" aria-label="Slide 1" onclick="showSlide(0)"></button>
+          <button class="dot" aria-label="Slide 2" onclick="showSlide(1)"></button>
+          <button class="dot" aria-label="Slide 3" onclick="showSlide(2)"></button>
+          <button class="dot" aria-label="Slide 4" onclick="showSlide(3)"></button>
+          <button class="dot" aria-label="Slide 5" onclick="showSlide(4)"></button>
+        </div>
+      </div>
+    </div>
+
+    <section id="courses">
+      <div class="wrap center">
+        <div class="eyebrow">Build your skills</div>
+        <h2>Our Computer Courses</h2>
+        <p class="intro">Learn practical computer skills with guided training at Parinda Computer Coaching.</p>
+        <div class="course-grid">
+          <article class="course"><div class="symbol">💻</div><h3>Basic Computer & MS Office</h3><p>Computer fundamentals and everyday office applications.</p></article>
+          <article class="course"><div class="symbol">📊</div><h3>Tally Prime with GST</h3><p>Accounting, inventory and GST billing practice.</p></article>
+          <article class="course"><div class="symbol">📈</div><h3>Advanced Excel with AI</h3><p>Spreadsheets, formulas, reports and productivity tools.</p></article>
+          <article class="course"><div class="symbol">🌐</div><h3>Web Designing</h3><p>HTML, CSS, JavaScript and website creation.</p></article>
+          <article class="course"><div class="symbol">🧑‍💻</div><h3>Full Stack Web Development</h3><p>HTML, CSS, JavaScript, React and Node.js.</p></article>
+          <article class="course"><div class="symbol">🤖</div><h3>AI Tools Training</h3><p>Explore ChatGPT, Canva AI, Gemini and useful AI tools.</p></article>
+          <article class="course"><div class="symbol">⌨️</div><h3>Typing (Hindi & English)</h3><p>Improve typing speed and accuracy.</p></article>
+          <article class="course"><div class="symbol">🐍</div><h3>Python & Coding</h3><p>Learn programming basics and problem-solving.</p></article>
+          <article class="course"><div class="symbol">🎬</div><h3>Video Editing</h3><p>Learn to create and edit engaging videos.</p></article>
+          <article class="course"><div class="symbol">📣</div><h3>Digital Marketing</h3><p>Understand online promotion and digital platforms.</p></article>
+          <article class="course"><div class="symbol">🖥️</div><h3>DCA / ADCA</h3><p>Structured diploma-level computer learning.</p></article>
+          <article class="course"><div class="symbol">📚</div><h3>School Coaching</h3><p>Academic support and coaching classes.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="stats">
+      <div class="wrap center">
+        <div class="eyebrow" style="color:#ffd84d">Our journey</div>
+        <h2 style="color:#fff">A Growing Community of Learners</h2>
+        <p class="intro" style="color:#e5efff">Thank you to every student and family who has trusted Parinda Computer Coaching.</p>
+        <div class="stats-grid">
+          <div class="stat"><b>1000+</b><span>Students Passed Out</span></div>
+          <div class="stat"><b>Practical</b><span>Computer Lab Training</span></div>
+          <div class="stat"><b>Learn • Practice • Grow</b><span>Our Learning Promise</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="achievements">
+      <div class="wrap center">
+        <div class="eyebrow">Proud moments</div><h2>Our Achievements</h2>
+        <p class="intro">Celebrating our students, their hard work and memorable moments at Parinda Computer Coaching.</p>
+        <div class="gallery achievement-gallery">
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 5.26.40 PM.jpeg"><figcaption>Student Celebration & Memories</figcaption></figure>
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 5.26.39 PM.jpeg" alt="Students and faculty celebrating together" alt=""><figcaption>Our Students Achievements</figcaption></figure>
+          
+    </div>
+    </section>
+    <section class="features" id="computer-lab">
+      <div class="wrap center">
+        <div class="eyebrow">Learn by doing</div><h2>Our Computer Lab</h2>
+        <p class="intro">Students get hands-on practice on computers during their learning sessions.</p>
+        <div class="gallery">
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 3.57.41 PM.jpeg" alt="Student practising on a computer"><figcaption>Parinda Study Computer Lab</figcaption></figure>
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 3.57.42 PM (1).jpeg" alt="Students learning computer skills"><figcaption>Classroom & Learning Space</figcaption></figure>
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 4.13.31 PM.jpeg"> <figcaption> foundamental class  </figcaption></figure>
+          <figure><img src="c:\Users\parinda computer\Downloads\WhatsApp Image 2026-12-19 at 4.13.29 PM.jpeg" alt="Parinda Study computer lab"><figcaption>Practical Learning Sessions</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="registration">
+      <div class="wrap center">
+        <div class="eyebrow">Start learning today</div><h2>Student Registration</h2>
+        <p class="intro">Fill in your details and send your admission enquiry to our team on WhatsApp.</p>
+        <form class="form-card" onsubmit="sendWhatsAppForm(event)">
+          <div class="form-grid">
+            <label>Student Name<input name="studentName" type="text" placeholder="Enter your full name" required></label>
+            <label>Mobile Number<input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required></label>
+            <label>Course Interested In<select name="course" required>
+              <option value="">Select a course</option><option>Basic Computer & MS Office</option><option>Tally Prime with GST</option><option>Advanced Excel with AI</option><option>Web Designing</option><option>Full Stack Web Development</option><option>AI Tools Training</option><option>Typing (Hindi & English)</option><option>Python & Coding</option><option>Video Editing</option><option>Digital Marketing</option><option>DCA / ADCA</option><option>School Coaching</option><option>Other</option>
+            </select></label>
+            <label>Preferred Batch<select name="batch"><option value="">Select preferred batch</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Need guidance</option></select></label>
+          </div>
+          <p style="margin:18px 0 12px"><button class="btn" type="submit">Send Registration Enquiry on WhatsApp</button></p>
+          <p class="form-note">This form sends your details to the coaching centre through WhatsApp. It does not store data on this website.</p>
+        </form>
+      </div>
+    </section>
+    <section class="admission" id="scholarship">
+      <div class="wrap">
+        <div class="eyebrow" style="color:#ffd84d">Test your skills</div><h2>Scholarship Test</h2>
+        <p>Want to test your knowledge and explore scholarship opportunities? Contact Parinda Computer Coaching for the next test date, eligibility and registration details.</p>
+        <a class="btn" href="https://wa.me/919027668550?text=Hello%20Parinda%20Computer%20Coaching%2C%20I%20want%20to%20know%20about%20the%20Scholarship%20Test.">Enquire for Scholarship Test</a>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="wrap center">
+        <div class="eyebrow">Why choose Parinda</div>
+        <h2>Learn • Practice • Grow</h2>
+        <p class="intro">Our focus is on practical learning, skill development and helping students prepare for a brighter future.</p>
+        <div class="feature-grid">
+          <div class="feature"><div class="symbol">👨‍🏫</div><strong>Guided Learning</strong><span>Learn with instructor support and step-by-step guidance.</span></div>
+          <div class="feature"><div class="symbol">⌨️</div><strong>Practical Training</strong><span>Build confidence by practising computer skills.</span></div>
+          <div class="feature"><div class="symbol">🚀</div><strong>Career Skills</strong><span>Develop useful digital skills for study and work.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admission">
+      <div class="wrap">
+        <div class="eyebrow" style="color:#ffd84d">Admissions</div>
+        <h2>New Batch Admissions Open</h2>
+        <p>Take the next step towards your digital future. Contact us to ask about courses, batch timings and fees.</p>
+        <a class="btn" href="tel:9027668550">☎ &nbsp; 9027668550</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Contact Parinda Computer Coaching</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>We are happy to help!</h3>
+            <p><strong>Phone / WhatsApp:</strong><br><a href="tel:9027668550">9027668550</a></p>
+            <p><strong>Location:</strong><br>Aligarh, Uttar Pradesh</p>
+            <a class="btn" href="https://wa.me/919027668550" target="_blank" rel="noopener">Message on WhatsApp</a>
+          </div>
+          <div class="contact-card">
+            <h3>Visit or call us</h3>
+            <p>For admission enquiries, course details, fees and class timings, please call our institute.</p>
+            <p><strong>Parinda Computer Coaching</strong><br>Learn • Practice • Grow</p><div class="social-links"><a href="#" target="_blank">Instagram (Add Link)</a><a href="#" target="_blank">YouTube (Add Link)</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Parinda Computer Coaching. All rights reserved.<div class="social-links"><a href="https://www.instagram.com/p.tech_07?lqvp=MXZwd2J4YWN5a2UxMw%3D%3D&utm_source=qr">Instagram</a><a href="https://youtube.com/@parinda-study?si=8rREpuzJx9jHLEl8">YouTube</a></div></footer>
+
+  <script>
+
+    function toggleMenu() {
+      const menu = document.getElementById('nav-links');
+      const button = document.querySelector('.menu-btn');
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    }
+
+    document.querySelectorAll('#nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-links').classList.remove('open');
+        document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+        document.querySelector('.menu-btn').setAttribute('aria-label', 'Open menu');
+      });
+    });
+
+    function sendWhatsAppForm(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const message = [
+        'Student Registration Enquiry',
+        'Name: ' + data.get('studentName'),
+        'Mobile: ' + data.get('mobile'),
+        'Course: ' + data.get('course'),
+        'Preferred Batch: ' + (data.get('batch') || 'Not specified')
+      ].join('\\n');
+      window.open('https://wa.me/919027668550?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let timer;
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+      resetTimer();
+    }
+    function changeSlide(step) { showSlide(currentSlide + step); }
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(currentSlide + 1), 4500);
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+    resetTimer();
+  </script>
+</body>
+</html>
